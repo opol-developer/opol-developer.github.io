@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPOL wallet</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <!-- CSS inlined -->
+<style>
+/* Inlined CSS */
+/* =========================================================
+   OPOL WALLET - GLOBAL STYLES (2-COLOR BRANDING)
+   Primary Bg: #E3DFD5 | Dark Elements: #25281C
+   ========================================================= */
+
+:root {
+  --bg-color: #E3DFD5;
+  --dark-color: #25281C;
+  --font-main: 'Montserrat', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--dark-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  justify-content: space-between;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0 20px 0;
+}
+
+.logo h2 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: var(--dark-color);
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--dark-color);
+  color: var(--bg-color);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-icon {
+  background: transparent;
+  border: 1.5px solid var(--dark-color);
+  color: var(--dark-color);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-primary:active, .btn-icon:active {
+  opacity: 0.7;
+}
+
+/* Carousel Container */
+.carousel-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 20px 0;
+  overflow: hidden;
+}
+
+.card-carousel {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+  padding-left: calc(50% - 135px);
+  padding-right: calc(50% - 135px);
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.card-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* Bank Card */
+.bank-card {
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  width: 270px;
+  aspect-ratio: 2 / 3;
+  background-color: var(--dark-color);
+  color: var(--bg-color);
+  border-radius: 24px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(37, 40, 28, 0.15);
+  opacity: 1;
+  transition: transform 0.3s ease;
+}
+
+.bank-card:not(.active-card) {
+  opacity: 1;
+  transform: scale(0.9);
+}
+
+.active-card {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Card Inner Layout */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  word-break: break-word;
+  max-width: 170px;
+}
+
+.card-chip {
+  width: 36px;
+  height: 26px;
+  border: 1.5px solid var(--bg-color);
+  border-radius: 6px;
+  position: relative;
+}
+
+.card-chip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--bg-color);
+}
+
+.card-middle {
+  margin-top: auto;
+  margin-bottom: auto;
+  padding: 10px 0;
+}
+
+.card-label {
+  font-family: var(--font-heading);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  opacity: 0.7;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.card-subtitle {
+  font-size: 16px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.card-type-val {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.card-qr-mini {
+  background-color: var(--bg-color);
+  padding: 6px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-qr-mini canvas,
+.card-qr-mini img {
+  display: block;
+  border-radius: 4px;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(37, 40, 28, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 999;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  background-color: var(--bg-color);
+  border: 2px solid var(--dark-color);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.modal-header h3 {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--dark-color);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-body-scroll {
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.qr-box {
+  background-color: var(--bg-color);
+  border: 2px solid var(--dark-color);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.qr-box canvas, .qr-box img {
+  display: block;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.flex-1 { flex: 1; }
+.flex-2 { flex: 2; }
+
+label {
+  display: block;
+  font-size: 11px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background-color: transparent;
+  border: 1.5px solid var(--dark-color);
+  border-radius: 10px;
+  color: var(--dark-color);
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-width: 2px;
+}
+
+.btn-submit {
+  width: 100%;
+  background-color: var(--dark-color);
+  color: var(--bg-color);
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* Detail Modal Specifics */
+.detail-white-box {
+  border: 1.5px solid var(--dark-color);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+
+.detail-row {
+  margin-bottom: 12px;
+}
+
+.detail-row:last-child {
+  margin-bottom: 0;
+}
+
+.detail-label {
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+.detail-val {
+  font-size: 14px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.detail-val-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-copy-sm {
+  background: var(--dark-color);
+  color: var(--bg-color);
+  border: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.detail-type-badge {
+  display: inline-block;
+  background-color: var(--dark-color);
+  color: var(--bg-color);
+  font-size: 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 4px;
+}
+
+.modal-action-row {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--dark-color);
+  background: transparent;
+  color: var(--dark-color);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-action.btn-delete {
+  background-color: var(--dark-color);
+  color: var(--bg-color);
+}
+
+.btn-submit-sm {
+  background-color: var(--dark-color);
+  color: var(--bg-color);
+}
+
+.margin-bottom {
+  margin-bottom: 14px;
+}
+
+
+/* --- v2 additions --- */
+.app-container{min-height:100dvh}
+.modal-card{overflow-y:auto}
+.bank-card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.card-carousel.drag-mode{scroll-snap-type:none}
+.drag-mode .bank-card{transform:translateX(var(--tx,0px)) scale(.95);transition:transform .2s ease}
+.drag-mode .bank-card.dragging{transform:translateX(var(--tx,0px)) scale(1.05);transition:none;z-index:5;box-shadow:0 18px 36px rgba(37,40,28,.35)}
+.hint{display:none;text-align:center;font-family:var(--font-heading);font-size:11px;letter-spacing:.5px;opacity:.6;padding:4px 0 10px}
+.field-error{border-color:#b3261e!important;border-width:2px!important}
+#formError{color:#b3261e;font-size:12px;font-weight:600;margin-top:8px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#25281C;color:#E3DFD5;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:2000;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+
+/* --- Detail sheet --- */
+#detailModal{padding:0;align-items:flex-end}
+#detailModal .modal-card{max-width:480px;max-height:92dvh;overflow:hidden;border:none;border-radius:28px 28px 0 0;padding:12px 22px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(48px);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(37,40,28,.25)}
+#detailModal.active .modal-card{transform:none}
+#detailModal .modal-card::before{content:'';display:block;width:38px;height:4px;border-radius:4px;background:var(--dark-color);opacity:.25;margin:0 auto 14px}
+#detailModalContent{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#detailModalContent .modal-header{margin-bottom:14px;align-items:flex-start}
+#detailModalContent .modal-header h3{font-size:20px;line-height:1.2;word-break:break-word}
+#detailModalContent .btn-close{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--dark-color);font-size:20px;flex-shrink:0;margin-left:12px}
+.sheet-scroll{overflow-y:auto;min-height:0;flex:1;-webkit-overflow-scrolling:touch}
+#detailModal .qr-box-large{background:var(--dark-color);border:none;border-radius:22px;padding:16px;margin-bottom:6px}
+#detailQr{background:var(--bg-color);padding:10px;border-radius:14px;line-height:0}
+#detailModal .detail-white-box{border:none;border-radius:0;padding:0;margin:0}
+#detailModal .detail-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0;padding:12px 0;border-bottom:1px solid rgba(37,40,28,.14)}
+#detailModal .detail-row:last-child{border-bottom:none}
+#detailModal .detail-label{font-size:10px;letter-spacing:1.2px;opacity:.6;flex-shrink:0;white-space:nowrap}
+#detailModal .detail-val{text-align:right;min-width:0}
+#detailModal .detail-val-group{justify-content:flex-end;min-width:0}
+#detailModal .btn-copy-sm{background:transparent;color:var(--dark-color);border:1.5px solid var(--dark-color);padding:3px 11px;border-radius:999px;font-weight:600}
+.sheet-actions{display:grid;grid-template-columns:1fr 1fr 48px;gap:10px;padding-top:14px}
+.sheet-actions .btn-action{padding:12px 10px;border-radius:14px}
+.sheet-actions .btn-png{background:var(--dark-color);color:var(--bg-color)}
+.sheet-actions .btn-delete{background:transparent;color:var(--dark-color);padding:0}
+</style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <h2>OPOL wallet</h2>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" onclick="openJsonModal()" title="Sync / Backup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+        </button>
+        <button class="btn-primary" onclick="openCreateModal()">Create</button>
+      </div>
+    </header>
+
+    <!-- Card Carousel -->
+    <main class="carousel-container">
+      <div class="card-carousel" id="cardCarousel">
+        <!-- Rendered via JavaScript -->
+      </div>
+    </main>
+    <p class="hint" id="dragHint">Hold &amp; drag a card to reorder</p>
+  </div>
+
+  <!-- Modal 1: Create / Edit Card -->
+  <div class="modal-overlay" id="cardModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Create Card</h3>
+        <button class="btn-close" onclick="closeModal('cardModal')">&times;</button>
+      </div>
+      <div class="modal-body-scroll">
+        <!-- QR Preview -->
+        <div class="qr-box">
+          <div id="modalQrCode"></div>
+        </div>
+
+        <form id="cardForm" novalidate onsubmit="handleFormSubmit(event)">
+          <input type="hidden" id="cardId">
+          
+          <div class="form-group">
+            <label>Card Type</label>
+            <select id="cardType" onchange="toggleCardTypeFields()">
+              <option value="normal">Text / URL</option>
+              <option value="vietqr">VietQR</option>
+              <option value="wifi">Wi-Fi Network</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Service Name</label>
+            <input type="text" id="serviceName" placeholder="EX: MB Bank / Binance / Phantom" required>
+          </div>
+
+          <div class="form-group">
+            <label>Account Name</label>
+            <input type="text" id="accountName" placeholder="EX: John Doe" required>
+          </div>
+
+          <!-- Normal Fields -->
+          <div id="normalFields">
+            <div class="form-group">
+              <label>QR Content</label>
+              <textarea id="qrContent" rows="3" placeholder="Enter text or URL" oninput="updateModalQrPreview()"></textarea>
+            </div>
+          </div>
+
+          <!-- VietQR Fields -->
+          <div id="vietQrFields" style="display: none;">
+            <div class="form-group">
+              <label>Select Bank</label>
+              <select id="bankSelect" onchange="updateModalQrPreview()"></select>
+            </div>
+            <div class="form-group">
+              <label>Account Number</label>
+              <input type="text" id="accountNumber" placeholder="Enter account number" oninput="updateModalQrPreview()">
+            </div>
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Amount</label>
+                <input type="number" id="amount" placeholder="EX: 50000" oninput="updateModalQrPreview()">
+              </div>
+              <div class="form-group flex-1">
+                <label>Note / Info</label>
+                <input type="text" id="addInfo" placeholder="EX: Payment note" oninput="updateModalQrPreview()">
+              </div>
+            </div>
+          </div>
+
+          <!-- Wi-Fi Fields -->
+          <div id="wifiFields" style="display: none;">
+            <div class="form-group">
+              <label>Wi-Fi Name (SSID)</label>
+              <input type="text" id="wifiSsid" placeholder="Network Name" oninput="updateModalQrPreview()">
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="text" id="wifiPassword" placeholder="Enter network password" oninput="updateModalQrPreview()">
+            </div>
+            <div class="form-group">
+              <label>Security Type</label>
+              <select id="wifiEncryption" onchange="updateModalQrPreview()">
+                <option value="WPA">WPA / WPA2</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None (Open Network)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">Save Card</button>
+          <div id="formError" role="alert"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Card Details -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal-card">
+      <div id="detailModalContent">
+        <!-- Rendered via Javascript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: Sync & Backup (Pure JSON) -->
+  <div class="modal-overlay" id="jsonModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Sync & Backup Data</h3>
+        <button class="btn-close" onclick="closeModal('jsonModal')">&times;</button>
+      </div>
+      <div class="modal-body-scroll">
+        <div class="form-group">
+          <label>JSON Data</label>
+          <textarea id="jsonArea" rows="10" placeholder="Paste JSON data here..."></textarea>
+        </div>
+        <div class="modal-action-row margin-bottom">
+          <button class="btn-action btn-submit-sm" onclick="copyJsonData()">Copy JSON</button>
+          <button class="btn-action btn-submit-sm" onclick="importJsonData()">Import JSON</button>
+        </div>
+        <div class="modal-action-row margin-bottom">
+          <button class="btn-action" onclick="downloadJsonFile()">Download .json</button>
+          <button class="btn-action" onclick="document.getElementById('jsonFile').click()">Upload .json</button>
+        </div>
+        <input type="file" id="jsonFile" accept=".json,application/json" hidden onchange="uploadJsonFile(this)">
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="confirmModal" style="z-index:1001">
+    <div class="modal-card">
+      <div class="modal-header"><h3 id="confirmMsg" style="font-size:15px"></h3></div>
+      <div class="modal-action-row">
+        <button type="button" class="btn-action" id="confirmNo">Cancel</button>
+        <button type="button" class="btn-action btn-delete" id="confirmYes">Confirm</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="pngModal" style="z-index:1001">
+    <div class="modal-card" style="max-height:92dvh">
+      <div class="modal-header"><h3>Save image</h3><button type="button" class="btn-close" onclick="closeModal('pngModal')">&times;</button></div>
+      <div style="overflow-y:auto;min-height:0"><img id="pngImg" alt="QR card" style="width:100%;display:block;border-radius:12px"></div>
+      <p style="font-size:11px;opacity:.6;text-align:center;margin:10px 0">Tap Download, or long-press the image to save it</p>
+      <div class="modal-action-row">
+        <a id="pngDl" class="btn-action btn-delete" style="text-decoration:none">Download</a>
+        <button type="button" id="pngShare" class="btn-action" style="display:none">Share</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+
+  <!-- QRCode.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  
+  <script>
+/* OPOL wallet */
+function removeVietnameseTones(str) {
+  if (!str) return '';
+  str = str.replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g, "a")
+           .replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/g, "e")
+           .replace(/ì|í|ị|ỉ|ĩ/g, "i")
+           .replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/g, "o")
+           .replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g, "u")
+           .replace(/ỳ|ý|ỵ|ỷ|ỹ/g, "y")
+           .replace(/đ/g, "d")
+           .replace(/À|Á|Ạ|Ả|Ã|Â|Ầ|Ấ|Ậ|Ẩ|Ẫ|Ă|Ằ|Ắ|Ặ|Ẳ|Ẵ/g, "A")
+           .replace(/È|É|Ẹ|Ẻ|Ẽ|Ê|Ề|Ế|Ệ|Ể|Ễ/g, "E")
+           .replace(/Ì|Í|Ị|Ỉ|Ĩ/g, "I")
+           .replace(/Ò|Ó|Ọ|Ỏ|Õ|Ô|Ồ|Ố|Ộ|Ổ|Ỗ|Ơ|Ờ|Ớ|Ợ|Ở|Ỡ/g, "O")
+           .replace(/Ù|Ú|Ụ|Ủ|Ũ|Ư|Ừ|Ứ|Ự|Ử|Ữ/g, "U")
+           .replace(/Ỳ|Ý|Ỵ|Ỷ|Ỹ/g, "Y")
+           .replace(/Đ/g, "D");
+  return str.replace(/[^a-zA-Z0-9 ]/g, "").trim().toUpperCase();
+}
+
+function calcCRC16(str) {
+  let crc = 0xFFFF;
+  for (let c = 0; c < str.length; c++) {
+    crc ^= str.charCodeAt(c) << 8;
+    for (let i = 0; i < 8; i++) {
+      if ((crc & 0x8000) !== 0) crc = ((crc << 1) ^ 0x1021) & 0xFFFF;
+      else crc = (crc << 1) & 0xFFFF;
+    }
+  }
+  return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+
+async function exportQrToPng(cardId) {
+  const card = cardsData.find(c => c.id === cardId);
+  if (!card) return;
+
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  
+  const width = 600;
+  const padding = 32;
+  const qrSize = 360;
+  const contentWidth = width - (padding * 2) - 40;
+
+  function getWrappedLines(text, font, maxWidth) {
+    if (!text) return [];
+    ctx.font = font;
+    const words = String(text).split(' ');
+    let lines = [];
+    let currentLine = '';
+
+    words.forEach(word => {
+      let testLine = currentLine ? currentLine + ' ' + word : word;
+      if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+        lines.push(currentLine);
+        currentLine = word;
+      } else {
+        currentLine = testLine;
+      }
+    });
+    if (currentLine) lines.push(currentLine);
+    return lines;
+  }
+
+  const fields = [];
+  fields.push({ label: "CARD TYPE", val: (card.type || 'NORMAL').toUpperCase() });
+  fields.push({ label: "SERVICE", val: plain(card.name) });
+  fields.push({ label: "ACCOUNT NAME", val: plain(card.subName) });
+
+  if (card.type === 'vietqr' || card.isVietQr) {
+    fields.push({ label: "ACCOUNT NO.", val: `${card.bankSelect || ''} - ${card.accountNumber || ''}` });
+    if (card.amount) {
+      fields.push({ label: "AMOUNT", val: `${Number(card.amount).toLocaleString('vi-VN')} VND` });
+    }
+    if (card.addInfo) {
+      fields.push({ label: "NOTE / INFO", val: card.addInfo });
+    }
+  } else if (card.type === 'wifi') {
+    fields.push({ label: "WI-FI (SSID)", val: card.wifiSsid || 'N/A' });
+    fields.push({ label: "PASSWORD", val: card.wifiPassword || 'No Password' });
+  } else {
+    fields.push({ label: "CONTENT", val: card.qrContent || card.qrData || '' });
+  }
+
+  const headerHeight = 54;
+  const qrBoxHeight = qrSize + 40;
+  const fontVal = "bold 16px 'Montserrat', sans-serif";
+
+  let totalInfoHeight = 20;
+  fields.forEach(item => {
+    const lines = getWrappedLines(item.val, fontVal, contentWidth);
+    const textBlockHeight = Math.max(1, lines.length) * 22;
+    totalInfoHeight += 18 + textBlockHeight + 20;
+  });
+
+  const infoBoxY = padding + headerHeight + 20 + qrBoxHeight + 20;
+  const footerHeight = 40;
+  const dynamicHeight = infoBoxY + totalInfoHeight + footerHeight + padding;
+
+  canvas.width = width;
+  canvas.height = dynamicHeight;
+
+  // Background
+  ctx.fillStyle = "#E3DFD5";
+  ctx.fillRect(0, 0, width, dynamicHeight);
+
+  // Header
+  ctx.fillStyle = "#25281C";
+  ctx.fillRect(padding, padding, width - (padding * 2), headerHeight);
+
+  ctx.fillStyle = "#E3DFD5";
+  ctx.font = "bold 20px 'Space Grotesk', sans-serif";
+  ctx.textAlign = "left";
+  ctx.fillText("OPOL WALLET", padding + 20, padding + 34);
+
+  ctx.textAlign = "right";
+  ctx.font = "bold 14px 'Space Grotesk', sans-serif";
+  ctx.fillText((card.type || 'NORMAL').toUpperCase(), width - padding - 20, padding + 34);
+
+  // QR Box Frame
+  const qrBoxY = padding + headerHeight + 20;
+  ctx.fillStyle = "#E3DFD5";
+  ctx.strokeStyle = "#25281C";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(padding, qrBoxY, width - (padding * 2), qrBoxHeight);
+
+  const tmp = document.createElement('div');
+  makeQr(tmp, card.qrData, qrSize);
+  const qrElement = tmp.querySelector('canvas') || tmp.querySelector('img');
+  if (qrElement) {
+    const qrX = (width - qrSize) / 2;
+    const qrY = qrBoxY + 20;
+    ctx.drawImage(qrElement, qrX, qrY, qrSize, qrSize);
+  }
+
+  // Info Box Frame
+  const infoBoxWidth = width - (padding * 2);
+  ctx.fillStyle = "#E3DFD5";
+  ctx.strokeStyle = "#25281C";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(padding, infoBoxY, infoBoxWidth, totalInfoHeight);
+
+  let currentY = infoBoxY + 25;
+  ctx.textAlign = "left";
+
+  fields.forEach((item, index) => {
+    ctx.fillStyle = "#25281C";
+    ctx.font = "bold 11px 'Space Grotesk', sans-serif";
+    ctx.fillText(item.label, padding + 20, currentY);
+
+    ctx.font = fontVal;
+    const lines = getWrappedLines(item.val, fontVal, contentWidth);
+    
+    lines.forEach((line, lIndex) => {
+      ctx.fillText(line, padding + 20, currentY + 20 + (lIndex * 22));
+    });
+
+    const blockHeight = 20 + (lines.length * 22);
+
+    if (index < fields.length - 1) {
+      ctx.beginPath();
+      ctx.strokeStyle = "#25281C";
+      ctx.lineWidth = 1;
+      ctx.moveTo(padding + 20, currentY + blockHeight + 8);
+      ctx.lineTo(width - padding - 20, currentY + blockHeight + 8);
+      ctx.stroke();
+    }
+
+    currentY += blockHeight + 20;
+  });
+
+  ctx.textAlign = "center";
+  ctx.font = "bold 12px 'Space Grotesk', sans-serif";
+  ctx.fillStyle = "#25281C";
+  ctx.fillText("OPol Wallet • Quick Share", width / 2, dynamicHeight - padding);
+
+  const safeFileName = (plain(card.name) || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'opol_qr';
+  await showPngPreview(canvas, safeFileName);
+}
+
+async function copyToClipboard(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Copied to clipboard!');
+  } catch (err) {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    toast('Copied to clipboard!');
+  }
+}
+
+
+const BANK_BINS = {
+  "Vietcombank": "970436",
+  "VietinBank": "970415",
+  "BIDV": "970418",
+  "Agribank": "970405",
+  "Techcombank": "970407",
+  "MBBank": "970422",
+  "VPBank": "970432",
+  "ACB": "970416",
+  "TPBank": "970423",
+  "Sacombank": "970403",
+  "VIB": "970441",
+  "HDBank": "970437",
+  "SHB": "970443",
+  "MSB": "970426",
+  "Eximbank": "970431",
+  "OCB": "970448",
+  "SeABank": "970440",
+  "LPBank": "970449",
+  "PVcomBank": "970412",
+  "Bac A Bank": "970409",
+  "ABBANK": "970425",
+  "Nam A Bank": "970428",
+  "VietABank": "970427",
+  "NCB": "970419",
+  "BaoViet Bank": "970438",
+  "KienlongBank": "970452",
+  "VietBank": "970433",
+  "PGBank": "970430",
+  "SaigonBank": "970400",
+  "BVBank": "970454",
+  "DongA Bank": "970406",
+  "SCB": "970429",
+  "Co-opBank": "970446",
+  "Shinhan Bank": "970442",
+  "Woori Bank": "970457",
+  "HSBC": "970445",
+  "Standard Chartered": "970410",
+  "Public Bank": "970439",
+  "CIMB": "970456",
+  "UOB": "970458",
+  "HongLeong Bank": "970420",
+  "Indovina Bank": "970434",
+  "VRB": "970421",
+  "KBank": "668888",
+  "Kookmin Bank - HCM": "970463",
+  "Kookmin Bank - HN": "970462",
+  "KEB Hana Bank - HN": "970467",
+  "KEB Hana Bank - HCM": "970466",
+  "IBK - HN": "970455",
+  "IBK - HCM": "970453",
+  "Nonghyup Bank": "801011",
+  "CBBank": "970444",
+  "OceanBank": "970414",
+  "GPBank": "970408",
+  "CAKE by VPBank": "546034",
+  "Liobank": "963369",
+  "Timo": "963388",
+  "Ubank": "546035",
+  "UMEE": "970452",
+  "Vikki": "963311",
+  "MoMo": "971025",
+  "Viettel Money": "971004",
+  "VNPT Money": "971011",
+  "ZaloPay": "971101",
+  "VNPAY": "971008",
+  "VETC": "971012"
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cardsData = [];
+// Non-blocking replacements for alert()/confirm() (those can be blocked in embedded/sandboxed views)
+let toastT;
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2500);
+}
+function askConfirm(msg, yes) {
+  return new Promise(res => {
+    $('confirmMsg').textContent = msg; $('confirmYes').textContent = yes || 'Confirm';
+    openModal('confirmModal');
+    const done = v => { closeModal('confirmModal'); $('confirmYes').onclick = $('confirmNo').onclick = null; res(v); };
+    $('confirmYes').onclick = () => done(true); $('confirmNo').onclick = () => done(false);
+  });
+}
+// Allows normal HTML (tags, style, class, img, a...) but strips what can run code
+function safeHtml(s) {
+  const t = document.createElement('template');
+  t.innerHTML = String(s ?? '');
+  t.content.querySelectorAll('script,iframe,frame,object,embed,link,meta,base').forEach(n => n.remove());
+  t.content.querySelectorAll('*').forEach(n => [...n.attributes].forEach(a => {
+    const v = a.value.replace(/[\s\u0000-\u001f]/g, '').toLowerCase();
+    if (/^on/i.test(a.name) || /^(javascript|vbscript|data:text\/html)/.test(v) && /^(href|src|action|formaction|xlink:href|srcdoc)$/i.test(a.name) || a.name.toLowerCase() === 'srcdoc') n.removeAttribute(a.name);
+  }));
+  return t.innerHTML;
+}
+const plain = s => { const t = document.createElement('template'); t.innerHTML = safeHtml(s); return t.content.textContent; };
+
+function makeQr(el, text, size) {
+  el.innerHTML = '';
+  try {
+    new QRCode(el, { text: text || ' ', width: size, height: size, colorDark: "#25281C", colorLight: "#E3DFD5", correctLevel: QRCode.CorrectLevel.M });
+  } catch (e) { el.textContent = 'QR unavailable'; }
+}
+
+/* ---------- Storage ---------- */
+function normalizeCards(arr) {
+  const seen = new Set(), s = v => v == null ? '' : String(v);
+  return arr.filter(c => c && typeof c === 'object').map((c, i) => {
+    const o = { type: c.type || (c.isVietQr ? 'vietqr' : 'normal'), name: s(c.name), subName: s(c.subName), qrData: s(c.qrData),
+      qrContent: s(c.qrContent), bankSelect: s(c.bankSelect), accountNumber: s(c.accountNumber), amount: s(c.amount),
+      addInfo: s(c.addInfo), wifiSsid: s(c.wifiSsid), wifiPassword: s(c.wifiPassword), wifiEncryption: s(c.wifiEncryption) };
+    if (o.type === 'crypto') { o.type = 'normal'; o.qrContent = s(c.cryptoAddress) || o.qrContent || o.qrData; o.qrData = o.qrContent; } // crypto removed -> plain text card
+    if (!['normal', 'vietqr', 'wifi'].includes(o.type)) o.type = 'normal';
+    if (!o.qrData) o.qrData = o.qrContent || 'Preview QR';
+    let id = s(c.id) || (Date.now() + '' + i);
+    while (seen.has(id)) id += 'x';
+    seen.add(id); o.id = id;
+    return o;
+  });
+}
+function loadCards() {
+  try { const a = JSON.parse(localStorage.getItem('opol_cards')); return Array.isArray(a) ? normalizeCards(a) : []; } catch (e) { return []; }
+}
+function saveCards() {
+  try { localStorage.setItem('opol_cards', JSON.stringify(cardsData)); } catch (e) { toast('Could not save data (storage full or blocked).'); }
+}
+
+/* ---------- QR payloads ---------- */
+function buildVietQrEmvco(bankName, accountNum, amount, info) {
+  const acc = (accountNum || '').replace(/\s+/g, '');
+  const bin = BANK_BINS[bankName];
+  if (!acc || !bin) return 'Preview QR';
+  const L = s => String(s.length).padStart(2, '0');
+  const bankAccount = `0006${bin}01${L(acc)}${acc}`;
+  const sub38 = `0010A000000727` + `01${L(bankAccount)}${bankAccount}0208QRIBFTTA`;
+  const amt = Math.floor(Number(amount));
+  const dynamic = amt > 0;
+  let p = `00020101021${dynamic ? '2' : '1'}38${L(sub38)}${sub38}520400005303704`;
+  if (dynamic) p += `54${L(String(amt))}${amt}`;
+  p += '5802VN';
+  const note = removeVietnameseTones(info).slice(0, 25).trim();
+  if (note) { const sub62 = `08${L(note)}${note}`; p += `62${L(sub62)}${sub62}`; }
+  p += '6304';
+  return p + calcCRC16(p);
+}
+const wifiEsc = s => s.replace(/([\\;,:"])/g, '\\$1');
+function generateQrTextFromForm() {
+  const type = $('cardType').value;
+  if (type === 'vietqr') return buildVietQrEmvco($('bankSelect').value, $('accountNumber').value, $('amount').value, $('addInfo').value);
+  if (type === 'wifi') {
+    const ssid = wifiEsc($('wifiSsid').value), enc = $('wifiEncryption').value || 'WPA';
+    return enc === 'nopass' ? `WIFI:S:${ssid};T:nopass;;` : `WIFI:S:${ssid};T:${enc};P:${wifiEsc($('wifiPassword').value)};;`;
+  }
+  return $('qrContent').value || 'Preview QR';
+}
+
+/* ---------- Carousel ---------- */
+function cardLabel(c) {
+  if (c.type === 'vietqr') return c.accountNumber || 'N/A';
+  if (c.type === 'wifi') return c.wifiSsid || 'WIFI';
+  const t = c.qrContent || '';
+  return t ? (t.length > 12 ? t.slice(0, 12) + '...' : t) : 'CARD';
+}
+function renderCards() {
+  const car = $('cardCarousel'), sl = car.scrollLeft;
+  car.innerHTML = '';
+  $('dragHint').style.display = cardsData.length > 1 ? 'block' : 'none';
+  if (!cardsData.length) {
+    car.innerHTML = '<div style="text-align:center;color:#25281C;font-style:italic;width:100%">No cards found. Click "Create" to add one.</div>';
+    return;
+  }
+  cardsData.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'bank-card' + (i === 0 ? ' active-card' : '');
+    el.dataset.id = c.id;
+    el.innerHTML = `
+      <div class="card-top"><div><div class="card-title">${safeHtml(c.name)}</div><div class="card-label">${esc(cardLabel(c))}</div></div><div class="card-chip"></div></div>
+      <div class="card-middle"><div class="card-label">CARD HOLDER</div><div class="card-subtitle">${safeHtml(c.subName)}</div></div>
+      <div class="card-bottom"><div><div class="card-label">CARD TYPE</div><div class="card-type-val">${esc(c.type.toUpperCase())}</div></div><div class="card-qr-mini"></div></div>`;
+    car.appendChild(el);
+    makeQr(el.querySelector('.card-qr-mini'), c.qrData, 60);
+  });
+  car.scrollLeft = sl;
+  updateActive();
+}
+function updateActive() {
+  const car = $('cardCarousel'), cx = car.getBoundingClientRect().left + car.offsetWidth / 2;
+  let best = null, bd = Infinity;
+  const cards = car.querySelectorAll('.bank-card');
+  cards.forEach(c => { const r = c.getBoundingClientRect(), d = Math.abs(cx - (r.left + r.width / 2)); if (d < bd) { bd = d; best = c; } });
+  cards.forEach(c => c.classList.toggle('active-card', c === best));
+}
+
+/* ---------- Long-press & drag to reorder ---------- */
+function initCarousel() {
+  const car = $('cardCarousel');
+  let st = null, suppress = false, raf = 0, tick = 0;
+
+  car.addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; if (!st || !st.on) updateActive(); }); });
+  car.addEventListener('contextmenu', e => e.preventDefault());
+  car.addEventListener('click', e => {
+    if (suppress) return;
+    const el = e.target.closest('.bank-card');
+    if (el) openCardDetail(el.dataset.id);
+  });
+
+  const update = () => {
+    const slot = car.querySelector('.bank-card').offsetWidth + 20, n = cardsData.length;
+    const dx = st.cx - st.x0 + (car.scrollLeft - st.sl0);
+    st.target = Math.max(0, Math.min(n - 1, st.idx + Math.round(dx / slot)));
+    for (let i = 0; i < n; i++) {
+      let t = 0;
+      if (i === st.idx) t = dx;
+      else if (st.target > st.idx && i > st.idx && i <= st.target) t = -slot;
+      else if (st.target < st.idx && i < st.idx && i >= st.target) t = slot;
+      car.children[i].style.setProperty('--tx', t + 'px');
+    }
+  };
+  const auto = () => {
+    if (!st || !st.on) return;
+    const r = car.getBoundingClientRect();
+    if (st.cx < r.left + 60) car.scrollLeft -= 10; else if (st.cx > r.right - 60) car.scrollLeft += 10;
+    update();
+    raf = requestAnimationFrame(auto);
+  };
+  const end = commit => {
+    if (!st) return;
+    clearTimeout(st.timer); cancelAnimationFrame(raf);
+    const s = st; st = null;
+    if (!s.on) return;
+    suppress = true; setTimeout(() => suppress = false, 350);
+    car.classList.remove('drag-mode'); s.el.classList.remove('dragging');
+    [...car.children].forEach(c => c.style.removeProperty('--tx'));
+    if (commit && s.target !== s.idx) {
+      cardsData.splice(s.target, 0, cardsData.splice(s.idx, 1)[0]);
+      saveCards(); renderCards();
+      const el = car.children[s.target];
+      if (el) el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  };
+
+  car.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.bank-card');
+    if (!el || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const idx = [...car.children].indexOf(el);
+    st = { el, idx, target: idx, x0: e.clientX, y0: e.clientY, cx: e.clientX, sl0: 0, on: false };
+    st.timer = setTimeout(() => {
+      if (!st) return;
+      st.on = true; st.x0 = st.cx; st.sl0 = car.scrollLeft;
+      car.classList.add('drag-mode'); el.classList.add('dragging');
+      if (navigator.vibrate) navigator.vibrate(25);
+      raf = requestAnimationFrame(auto);
+    }, 400);
+  });
+  window.addEventListener('pointermove', e => {
+    if (!st) return;
+    st.cx = e.clientX;
+    if (!st.on && Math.hypot(e.clientX - st.x0, e.clientY - st.y0) > 8) { clearTimeout(st.timer); st = null; }
+  });
+  window.addEventListener('pointerup', () => end(true));
+  window.addEventListener('pointercancel', () => end(false));
+  window.addEventListener('touchmove', e => { if (st && st.on) e.preventDefault(); }, { passive: false });
+}
+
+/* ---------- Modals & form ---------- */
+function openModal(id) { $(id).classList.add('active'); }
+function closeModal(id) { $(id).classList.remove('active'); }
+function initBankSelectOptions() {
+  const sel = $('bankSelect'); sel.innerHTML = '';
+  Object.keys(BANK_BINS).forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = `${n} (${BANK_BINS[n]})`; sel.appendChild(o); });
+}
+function toggleCardTypeFields() {
+  const t = $('cardType').value;
+  $('normalFields').style.display = t === 'normal' ? 'block' : 'none';
+  $('vietQrFields').style.display = t === 'vietqr' ? 'block' : 'none';
+  $('wifiFields').style.display = t === 'wifi' ? 'block' : 'none';
+  updateModalQrPreview();
+}
+function updateModalQrPreview() { makeQr($('modalQrCode'), generateQrTextFromForm(), 180); }
+function openCreateModal() {
+  $('modalTitle').innerText = 'Create Card';
+  $('cardForm').reset(); clearFormError();
+  $('cardId').value = '';
+  $('cardType').value = 'normal';
+  toggleCardTypeFields();
+  openModal('cardModal');
+}
+function clearFormError() {
+  $('formError').textContent = '';
+  document.querySelectorAll('#cardForm .field-error').forEach(el => el.classList.remove('field-error'));
+}
+function handleFormSubmit(e) {
+  e.preventDefault();
+  try { saveFromForm(); } catch (err) { console.error(err); $('formError').textContent = 'Save failed: ' + err.message; }
+}
+function saveFromForm() {
+  const type = $('cardType').value, v = id => $(id).value.trim();
+  clearFormError();
+  const fail = (fid, msg) => { $('formError').textContent = msg; $(fid).classList.add('field-error'); $(fid).focus(); };
+  if (!v('serviceName')) return fail('serviceName', 'Please enter the service name.');
+  if (!v('accountName')) return fail('accountName', 'Please enter the account name.');
+  if (type === 'normal' && !v('qrContent')) return fail('qrContent', 'Please enter the QR content.');
+  if (type === 'vietqr' && !v('accountNumber')) return fail('accountNumber', 'Please enter the account number.');
+  if (type === 'wifi' && !v('wifiSsid')) return fail('wifiSsid', 'Please enter the Wi-Fi name.');
+  const id = $('cardId').value || Date.now().toString();
+  const card = { id, type, name: v('serviceName'), subName: v('accountName'), qrData: generateQrTextFromForm(),
+    qrContent: $('qrContent').value, bankSelect: $('bankSelect').value, accountNumber: v('accountNumber'), amount: v('amount'), addInfo: v('addInfo'),
+    wifiSsid: $('wifiSsid').value, wifiPassword: $('wifiPassword').value, wifiEncryption: $('wifiEncryption').value };
+  const i = cardsData.findIndex(c => c.id === id);
+  if (i > -1) cardsData[i] = card; else cardsData.push(card);
+  saveCards(); renderCards(); closeModal('cardModal');
+}
+
+/* ---------- Card detail ---------- */
+function row(label, val, copy, html) {
+  return `<div class="detail-row"><div class="detail-label">${label}</div>` + (copy
+    ? `<div class="detail-val-group"><span class="detail-val">${esc(val)}</span><button class="btn-copy-sm" data-copy="${esc(val)}">Copy</button></div>`
+    : `<div class="detail-val">${html ? safeHtml(val) : esc(val)}</div>`) + `</div>`;
+}
+function openCardDetail(id) {
+  const c = cardsData.find(x => x.id === id);
+  if (!c) return;
+  let f = row('SERVICE NAME', c.name, false, true) + row('ACCOUNT NAME', c.subName, false, true);
+  if (c.type === 'vietqr') {
+    f += row('BANK', c.bankSelect || 'N/A') + row('ACCOUNT NUMBER', c.accountNumber || 'N/A', !!c.accountNumber);
+    if (c.amount) f += row('AMOUNT', Number(c.amount).toLocaleString('vi-VN') + ' VND');
+    if (c.addInfo) f += row('NOTE / INFO', c.addInfo);
+  } else if (c.type === 'wifi') {
+    f += row('WI-FI NAME (SSID)', c.wifiSsid || 'N/A') + row('WI-FI PASSWORD', c.wifiPassword || '(No Password)', !!c.wifiPassword) + row('SECURITY TYPE', c.wifiEncryption || 'WPA');
+  } else {
+    f += row('CONTENT', c.qrContent || c.qrData, true);
+  }
+  const btn = (act, cls, icon, label) => `<button class="btn-action ${cls}" data-act="${act}" data-id="${esc(c.id)}" aria-label="${act}">${icon}${label ? `<span>${label}</span>` : ''}</button>`;
+  $('detailModalContent').innerHTML = `
+    <div class="modal-header"><div><h3>${safeHtml(c.name)}</h3><span class="detail-type-badge">${esc(c.type.toUpperCase())}</span></div><button class="btn-close" data-act="close" aria-label="close">&times;</button></div>
+    <div class="sheet-scroll">
+      <div class="qr-box qr-box-large"><div id="detailQr"></div></div>
+      <div class="detail-white-box">${f}</div>
+    </div>
+    <div class="sheet-actions">${btn('png', 'btn-png', `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`, 'Save PNG')}${btn('edit', 'btn-edit', `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>`, 'Edit')}${btn('delete', 'btn-delete', `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`, '')}</div>`;
+  openModal('detailModal');
+  makeQr($('detailQr'), c.qrData, 190);
+}
+function editCard(id) {
+  const c = cardsData.find(x => x.id === id);
+  if (!c) return;
+  closeModal('detailModal');
+  $('modalTitle').innerText = 'Edit Card';
+  $('cardForm').reset(); clearFormError();
+  $('cardId').value = c.id;
+  $('cardType').value = c.type;
+  $('serviceName').value = c.name;
+  $('accountName').value = c.subName;
+  if (c.type === 'vietqr') {
+    $('bankSelect').value = BANK_BINS[c.bankSelect] ? c.bankSelect : Object.keys(BANK_BINS)[0];
+    $('accountNumber').value = c.accountNumber; $('amount').value = c.amount; $('addInfo').value = c.addInfo;
+  } else if (c.type === 'wifi') {
+    $('wifiSsid').value = c.wifiSsid; $('wifiPassword').value = c.wifiPassword; $('wifiEncryption').value = c.wifiEncryption || 'WPA';
+  } else {
+    $('qrContent').value = c.qrContent || c.qrData;
+  }
+  toggleCardTypeFields();
+  openModal('cardModal');
+}
+let pngUrl;
+async function showPngPreview(canvas, base) {
+  const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+  if (!blob) return toast('Could not create the image.');
+  if (pngUrl) URL.revokeObjectURL(pngUrl);
+  pngUrl = URL.createObjectURL(blob);
+  const name = `${base}_qr.png`, file = new File([blob], name, { type: 'image/png' });
+  $('pngImg').src = pngUrl; $('pngDl').href = pngUrl; $('pngDl').download = name;
+  const sh = $('pngShare');
+  sh.style.display = (navigator.canShare && navigator.canShare({ files: [file] })) ? '' : 'none';
+  sh.onclick = () => navigator.share({ files: [file] }).catch(() => {});
+  openModal('pngModal');
+}
+async function deleteCard(id) {
+  if (!(await askConfirm('Delete this card?', 'Delete'))) return;
+  cardsData = cardsData.filter(c => c.id !== id);
+  saveCards(); renderCards(); closeModal('detailModal');
+}
+
+/* ---------- Backup: paste/copy + file ---------- */
+function openJsonModal() { $('jsonArea').value = JSON.stringify(cardsData, null, 2); openModal('jsonModal'); }
+async function copyJsonData() {
+  const t = $('jsonArea').value;
+  if (!t) return toast('No JSON data available!');
+  await copyToClipboard(t);
+}
+async function applyImport(text) {
+  let data;
+  try { data = JSON.parse(text); } catch (e) { toast('Invalid JSON format!'); return; }
+  if (!Array.isArray(data)) { toast('JSON data must be an Array!'); return; }
+  const list = normalizeCards(data);
+  if (data.length && !list.length) { toast('No valid cards found in this data.'); return; }
+  if (cardsData.length && !(await askConfirm(`Replace your ${cardsData.length} current card(s) with ${list.length} imported card(s)?`, 'Replace'))) return;
+  cardsData = list; saveCards(); renderCards(); closeModal('jsonModal');
+  toast('Import successful!');
+}
+async function importJsonData() {
+  let t = $('jsonArea').value.trim();
+  if (!t) { try { t = (await navigator.clipboard.readText()).trim(); $('jsonArea').value = t; } catch (e) {} }
+  if (!t) return toast('Please paste JSON data first!');
+  applyImport(t);
+}
+function downloadJsonFile() {
+  if (!cardsData.length) return toast('No cards to back up yet!');
+  const url = URL.createObjectURL(new Blob([JSON.stringify(cardsData, null, 2)], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = `opol_wallet_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function uploadJsonFile(input) {
+  const file = input.files[0]; input.value = '';
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => applyImport(String(r.result));
+  r.onerror = () => toast('Could not read the file.');
+  r.readAsText(file);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  cardsData = loadCards();
+  initBankSelectOptions();
+  initCarousel();
+  $('cardForm').addEventListener('input', clearFormError);
+  $('detailModalContent').addEventListener('click', e => {
+    const b = e.target.closest('[data-copy],[data-act]');
+    if (!b) return;
+    if (b.dataset.act === undefined) return copyToClipboard(b.dataset.copy);
+    const id = b.dataset.id;
+    ({ close: () => closeModal('detailModal'), edit: () => editCard(id), png: () => exportQrToPng(id), delete: () => deleteCard(id) })[b.dataset.act]();
+  });
+  renderCards();
+});
+
+  </script>
+</body>
+</html>
